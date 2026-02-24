@@ -1,0 +1,17 @@
+{
+  "frontend/src/App.tsx": "Main application component that sets up TanStack Router with two routes (product catalog and project summary) wrapped in a Layout component, along with React Query provider for data fetching.",
+  "frontend/src/hooks/useQueries.ts": "Custom React Query hooks for all backend operations including fetching products, managing cart (add/remove items), setting budget, and retrieving cart data with proper cache invalidation.",
+  "frontend/src/components/Layout.tsx": "Main layout wrapper component with sticky header containing logo and navigation, cart button, and footer with branding, categories, social links, and Caffeine.ai attribution.",
+  "frontend/src/components/CartButton.tsx": "Navigation button that displays cart icon with item count badge and navigates to project summary page when clicked.",
+  "frontend/src/components/CategoryNav.tsx": "Horizontal tab navigation component for filtering products by furniture category (all, doors, beds, sofas, cupboards, tables, chairs) with smooth transitions.",
+  "frontend/src/components/ProductCard.tsx": "Product card component displaying product image, name, description, category badge, price range, and affordability badge; opens detail modal on click.",
+  "frontend/src/components/ProductGrid.tsx": "Responsive grid layout component that displays product cards with loading skeletons and empty state handling.",
+  "frontend/src/components/ProductDetailModal.tsx": "Modal dialog showing full product details including large image, description, price range, affordability status, and \"Add to Project\" action button.",
+  "frontend/src/components/AffordabilityBadge.tsx": "Visual indicator badge showing whether a product is affordable, partially fits, or exceeds the customer's budget with color-coded icons.",
+  "frontend/src/components/BudgetTracker.tsx": "Sticky sidebar component for setting budget, displaying selected items count, total cost, remaining budget, and visual progress bar with budget usage percentage.",
+  "frontend/src/components/ProjectSummary.tsx": "Displays all selected cart items with images, descriptions, prices, remove buttons, and comprehensive budget summary with affordability status.",
+  "frontend/src/pages/ProductCatalog.tsx": "Main catalog page with hero banner, category navigation, product grid, and budget tracker sidebar; filters products by selected category.",
+  "frontend/src/pages/ProjectSummaryPage.tsx": "Dedicated page for viewing project summary with back navigation button and comprehensive cart/budget overview.",
+  "frontend/src/index.css": "Global styles with warm wood-toned OKLCH color system for both light and dark modes, featuring browns, beiges, and natural tones for carpenter aesthetic.",
+  "frontend/tailwind.config.js": "Tailwind configuration extended with custom wood color palette, Inter and Merriweather fonts, wood-themed shadows, and carpenter-specific design tokens."
+}

@@ -1,0 +1,110 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-a-frontend-product-showcase-with-category-navigation-allowing-customers-to-browse-furniture-by-type-doors-beds-sofas-cupboards-etc-with-smooth-transitions-between-categories",
+      "featureTitle": "Create a frontend product showcase with category navigation allowing customers to browse furniture by type (doors, beds, sofas, cupboards, etc.) with smooth transitions between categories",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/CategoryNav.tsx",
+        "frontend/src/components/ProductCard.tsx",
+        "frontend/src/components/ProductGrid.tsx",
+        "frontend/src/pages/ProductCatalog.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-a-custom-budget-tracker-feature-that-allows-customers-to-set-their-budget-and-see-which-products-fall-within-their-price-range-with-visual-indicators-showing-affordability-status",
+      "featureTitle": "Implement a custom budget tracker feature that allows customers to set their budget and see which products fall within their price range, with visual indicators showing affordability status",
+      "files": [
+        "frontend/src/components/AffordabilityBadge.tsx",
+        "frontend/src/components/BudgetTracker.tsx",
+        "frontend/src/components/ProductCard.tsx",
+        "frontend/src/pages/ProductCatalog.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-product-detail-views-that-display-full-product-information-including-price-ranges-descriptions-and-large-images-with-an-action-button-for-customers-to-express-interest-or-add-to-their-project-list",
+      "featureTitle": "Create product detail views that display full product information including price ranges, descriptions, and large images, with an action button for customers to express interest or add to their project list",
+      "files": [
+        "frontend/src/components/ProductCard.tsx",
+        "frontend/src/components/ProductDetailModal.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-design-a-visually-appealing-carpenter-woodworking-themed-interface-with-warm-wood-tones-natural-textures-and-professional-craftsmanship-aesthetic-that-showcases-the-furniture-products-elegantly",
+      "featureTitle": "Design a visually appealing carpenter/woodworking themed interface with warm wood tones, natural textures, and professional craftsmanship aesthetic that showcases the furniture products elegantly",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/Layout.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-a-project-summary-or-shopping-cart-feature-where-customers-can-view-all-selected-items-with-their-individual-prices-and-total-cost-comparing-it-against-their-budget",
+      "featureTitle": "Implement a project summary or shopping cart feature where customers can view all selected items with their individual prices and total cost, comparing it against their budget",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/CartButton.tsx",
+        "frontend/src/components/Layout.tsx",
+        "frontend/src/components/ProjectSummary.tsx",
+        "frontend/src/pages/ProjectSummaryPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

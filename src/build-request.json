@@ -1,0 +1,154 @@
+{
+  "kind": "build_request",
+  "title": "Create carpenter showcase website with product catalog and budget tracker",
+  "projectName": "Carpenter Showcase",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a product catalog system in the backend that stores furniture items with categories (doors, beds, sofas, cupboards), including fields for name, description, price range (minimum and maximum), category, and image references",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "variety of models doors beds sofa cupboards and and alot of things"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Backend stores products with name, description, price range (min/max), category, and image path",
+        "Support for multiple furniture categories: doors, beds, sofas, cupboards, tables, chairs",
+        "Products can be retrieved by category or all at once",
+        "Price ranges are stored as numeric values"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Create a frontend product showcase with category navigation allowing customers to browse furniture by type (doors, beds, sofas, cupboards, etc.) with smooth transitions between categories",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "variety of models doors beds sofa cupboards",
+          "used to show case to the customers to with ease"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Category navigation displays all available furniture types",
+        "Products are displayed in a grid layout with images",
+        "Category selection filters products accordingly",
+        "Smooth transitions between category views"
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Implement a custom budget tracker feature that allows customers to set their budget and see which products fall within their price range, with visual indicators showing affordability status",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "custom budget tracker customer",
+          "we provide price range based on that customers can make an action"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Customer can input their total budget amount",
+        "Products display whether they fit within the customer's budget",
+        "Visual indicators (colors/badges) show affordability status",
+        "Budget tracker persists during browsing session",
+        "Running total shows selected items against budget"
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Create product detail views that display full product information including price ranges, descriptions, and large images, with an action button for customers to express interest or add to their project list",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "customers can make an action"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Product detail modal or page shows complete product information",
+        "Price range is clearly displayed (minimum to maximum)",
+        "High-quality product images are shown",
+        "Action button allows customer to add item to their interest list or project",
+        "Customer can see all selected items in a summary view"
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Design a visually appealing carpenter/woodworking themed interface with warm wood tones, natural textures, and professional craftsmanship aesthetic that showcases the furniture products elegantly",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "carpenter website"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Color scheme uses warm wood tones (browns, beiges, natural colors)",
+        "Typography is professional and readable",
+        "Layout emphasizes product imagery with clean whitespace",
+        "Overall aesthetic conveys quality craftsmanship",
+        "Design is consistent across all pages and components"
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Implement a project summary or shopping cart feature where customers can view all selected items with their individual prices and total cost, comparing it against their budget",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-1"
+        ],
+        "quotes": [
+          "custom budget tracker",
+          "customers can make an action"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Customer can view all selected/interested items in one place",
+        "Each item shows its price range",
+        "Total estimated cost is calculated and displayed",
+        "Budget comparison shows remaining budget or overage",
+        "Items can be removed from the selection"
+      ]
+    }
+  ],
+  "constraints": [
+    "Use single-actor Motoko backend architecture",
+    "Frontend must use React with TypeScript, Tailwind CSS, and Shadcn components",
+    "Do not modify immutable frontend paths (useInternetIdentity, useActor, main.tsx, components/ui)"
+  ],
+  "nonGoals": [
+    "Payment processing or e-commerce checkout",
+    "Real-time inventory management",
+    "Customer accounts with order history",
+    "Admin panel for product management",
+    "Email notifications or contact forms"
+  ],
+  "imageRequirements": {
+    "required": [
+      "Hero banner showing elegant wooden furniture workshop with warm lighting (hero-carpenter.dim_1920x600.png)",
+      "Modern wooden door with glass panel in natural oak finish (door-model-1.dim_800x800.png)",
+      "Contemporary wooden bed frame with headboard in walnut finish (bed-model-1.dim_800x800.png)",
+      "Elegant wooden sofa with cushions in light wood tone (sofa-model-1.dim_800x800.png)",
+      "Spacious wooden cupboard with shelving in dark oak finish (cupboard-model-1.dim_800x800.png)",
+      "Wooden dining table with smooth finish (table-model-1.dim_800x800.png)",
+      "Wooden chair with ergonomic design (chair-model-1.dim_800x800.png)",
+      "Wooden logo icon representing carpentry craftsmanship (logo-carpenter.dim_256x256.png)"
+    ],
+    "edits": []
+  }
+}

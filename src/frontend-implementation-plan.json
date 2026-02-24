@@ -1,0 +1,181 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Carpenter Showcase - Frontend Implementation Plan",
+  "requirements": [
+    {
+      "id": "REQ-2",
+      "summary": "Create frontend product showcase with category navigation for browsing furniture by type",
+      "acceptanceCriteria": [
+        "Category navigation displays all available furniture types",
+        "Products are displayed in a grid layout with images",
+        "Category selection filters products accordingly",
+        "Smooth transitions between category views"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/CategoryNav.tsx",
+          "operation": "create",
+          "description": "Create category navigation component that displays furniture categories (doors, beds, sofas, cupboards, tables, chairs) as clickable tabs or buttons. Component accepts onCategoryChange callback and activeCategory prop. Uses Shadcn Button components for category selection with smooth transition effects."
+        },
+        {
+          "path": "frontend/src/components/ProductGrid.tsx",
+          "operation": "create",
+          "description": "Create product grid component that displays furniture products in a responsive grid layout. Accepts products array and renders ProductCard for each item. Uses CSS Grid with responsive breakpoints for mobile, tablet, and desktop views. Includes loading states and empty state messaging."
+        },
+        {
+          "path": "frontend/src/components/ProductCard.tsx",
+          "operation": "create",
+          "description": "Create product card component that displays product image from frontend/public/assets/generated/, name, category, and price range. Uses Shadcn Card component. Includes hover effects and click handler to open product details. Shows affordability badge when budget is set. References generated images using workspace path format: frontend/public/assets/generated/<filename>.dim_WIDTHxHEIGHT.png"
+        },
+        {
+          "path": "frontend/src/pages/ProductCatalog.tsx",
+          "operation": "create",
+          "description": "Create product catalog page that integrates CategoryNav and ProductGrid. Fetches products using backend getAllProducts() method via useActor hook. Manages active category state and filters products client-side. Includes page header with hero section using frontend/public/assets/generated/hero-carpenter.dim_1920x600.png. Implements smooth transitions between category changes using CSS transitions or Framer Motion."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wire ProductCatalog page into app routing. Import ProductCatalog component and add route configuration. Set ProductCatalog as the main/default route for browsing furniture products. Ensure navigation structure supports future route additions."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Implement custom budget tracker allowing customers to set budget and see affordability status",
+      "acceptanceCriteria": [
+        "Customer can input their total budget amount",
+        "Products display whether they fit within the customer's budget",
+        "Visual indicators (colors/badges) show affordability status",
+        "Budget tracker persists during browsing session",
+        "Running total shows selected items against budget"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/BudgetTracker.tsx",
+          "operation": "create",
+          "description": "Create budget tracker component with input field for setting budget amount. Calls backend setBudget() method when user submits budget. Displays current budget, selected items total cost, and remaining budget using data from backend getCart() method. Shows visual progress bar or gauge indicating budget usage. Uses Shadcn Input and Card components. Includes number formatting for currency display."
+        },
+        {
+          "path": "frontend/src/hooks/useBudget.ts",
+          "operation": "create",
+          "description": "Create custom hook that manages budget state and provides methods for setting budget, fetching cart data, and determining product affordability. Uses useActor hook to call backend setBudget() and getCart() methods. Returns budget amount, cart items, total cost, remaining budget, and affordability status. Handles loading and error states."
+        },
+        {
+          "path": "frontend/src/components/AffordabilityBadge.tsx",
+          "operation": "create",
+          "description": "Create affordability badge component that displays visual indicator for product affordability status. Accepts product price range and current budget as props. Shows green badge for affordable products, yellow for mid-range, red for expensive. Uses Shadcn Badge component with custom color variants matching carpenter theme (warm wood tones)."
+        },
+        {
+          "path": "frontend/src/components/ProductCard.tsx",
+          "operation": "modify",
+          "description": "Integrate AffordabilityBadge into ProductCard component. Pass product price and budget context to badge. Position badge overlay on product image or near price display. Only show badge when budget is set by customer."
+        },
+        {
+          "path": "frontend/src/pages/ProductCatalog.tsx",
+          "operation": "modify",
+          "description": "Integrate BudgetTracker component into ProductCatalog page. Position tracker in sidebar or sticky header area. Pass budget state from useBudget hook to ProductGrid and ProductCard components for affordability filtering and display."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Create product detail views with full information and action button for customer interest",
+      "acceptanceCriteria": [
+        "Product detail modal or page shows complete product information",
+        "Price range is clearly displayed (minimum to maximum)",
+        "High-quality product images are shown",
+        "Action button allows customer to add item to their interest list or project",
+        "Customer can see all selected items in a summary view"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/ProductDetailModal.tsx",
+          "operation": "create",
+          "description": "Create product detail modal component using Shadcn Dialog component. Displays large product image from frontend/public/assets/generated/, product name, full description, category, and price range (min to max). Includes 'Add to Project' button that calls backend addToCart() method via useActor hook. Shows affordability indicator based on current budget. Handles loading and success states for add action."
+        },
+        {
+          "path": "frontend/src/components/ProductCard.tsx",
+          "operation": "modify",
+          "description": "Add click handler to ProductCard that opens ProductDetailModal. Pass product data to modal component. Ensure modal state management allows viewing details while maintaining catalog browse state."
+        },
+        {
+          "path": "frontend/src/hooks/useCart.ts",
+          "operation": "create",
+          "description": "Create custom hook for cart operations. Provides methods to add items to cart using backend addToCart(), remove items using removeFromCart(), and fetch cart contents using getCart(). Manages cart state and handles optimistic updates. Returns cart items array, total cost, and mutation functions. Handles error states and provides user feedback."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Design visually appealing carpenter/woodworking themed interface with warm wood tones and professional aesthetic",
+      "acceptanceCriteria": [
+        "Color scheme uses warm wood tones (browns, beiges, natural colors)",
+        "Typography is professional and readable",
+        "Layout emphasizes product imagery with clean whitespace",
+        "Overall aesthetic conveys quality craftsmanship",
+        "Design is consistent across all pages and components"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Define carpenter theme CSS custom properties with warm wood tone color palette (browns: #8B4513, #D2691E, #A0522D; beiges: #F5DEB3, #FFE4B5; natural greens: #556B2F). Set typography using professional serif or sans-serif fonts. Define consistent spacing scale and shadow system for depth. Apply theme colors to existing CSS variables used by Shadcn components."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind theme with carpenter color palette matching CSS custom properties. Add custom brown and beige color scales. Configure typography plugin for professional heading and body text styles. Add custom spacing and border radius values that support the craftsmanship aesthetic. Ensure design tokens are consistent with frontend/src/index.css theme."
+        },
+        {
+          "path": "frontend/src/components/Layout.tsx",
+          "operation": "create",
+          "description": "Create main layout component that wraps page content with consistent header, navigation, and footer. Header includes logo using frontend/public/assets/generated/logo-carpenter.dim_256x256.png and site branding. Uses warm wood tone background colors and natural texture overlays. Provides consistent spacing and max-width container for content. Applies carpenter theme styling throughout."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Wrap route components with Layout component to ensure consistent carpenter theme across all pages. Ensure Layout receives necessary navigation and state props."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Implement project summary feature showing selected items with prices and budget comparison",
+      "acceptanceCriteria": [
+        "Customer can view all selected/interested items in one place",
+        "Each item shows its price range",
+        "Total estimated cost is calculated and displayed",
+        "Budget comparison shows remaining budget or overage",
+        "Items can be removed from the selection"
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/ProjectSummary.tsx",
+          "operation": "create",
+          "description": "Create project summary component that displays all cart items fetched from backend getCart() method. Shows list of selected products with images from frontend/public/assets/generated/, names, and price ranges. Displays total estimated cost using maximum prices from ranges. Shows budget comparison with remaining budget or overage amount. Includes remove button for each item that calls backend removeFromCart() via useCart hook. Uses Shadcn Card and Table components for structured layout."
+        },
+        {
+          "path": "frontend/src/pages/ProjectSummaryPage.tsx",
+          "operation": "create",
+          "description": "Create dedicated project summary page that integrates ProjectSummary component. Displays page header with title and description. Shows empty state when no items are selected with call-to-action to browse catalog. Includes navigation back to product catalog. Fetches cart data using useCart hook on mount."
+        },
+        {
+          "path": "frontend/src/components/CartButton.tsx",
+          "operation": "create",
+          "description": "Create floating or header cart button component that shows count of selected items. Uses Shadcn Button with badge showing item count from useCart hook. Clicking button navigates to ProjectSummaryPage. Includes visual indicator when items are added (animation or color change)."
+        },
+        {
+          "path": "frontend/src/components/Layout.tsx",
+          "operation": "modify",
+          "description": "Integrate CartButton into Layout header for persistent access to project summary across all pages. Position button prominently in header navigation area."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Add route for ProjectSummaryPage to app routing configuration. Set route path as '/project-summary' or '/cart'. Ensure CartButton navigation links to this route."
+        }
+      ]
+    }
+  ]
+}
